@@ -1,0 +1,249 @@
+============================================================
+MULTI-TARGET RECONNAISSANCE + PENTEST REPORT
+Generated: 2026-11-29 15:36:02
+============================================================
+
+############################################################
+# TARGET: Juice Shop  (http://localhost:3000)
+############################################################
+
+==================================================
+[PHASE 1] DOMAIN RESOLUTION
+==================================================
+[+] Domain: localhost
+[+] Resolved IP: 127.0.0.1
+
+==================================================
+[PHASE 1b] SHODAN / INTERNETDB PASSIVE RECON
+==================================================
+[*] localhost resolves to a private/loopback address (127.0.0.1).
+[*] Shodan/InternetDB only indexes public internet-facing hosts.
+[+] Reachable: http://localhost:3000 (Status: 200, landed on http://localhost:3000/)
+
+==================================================
+[PHASE 2] TECHNOLOGY FINGERPRINTING
+==================================================
+[+] HTTP Status: 200
+[+] Final URL: http://localhost:3000/
+[+] Server: Not disclosed
+[+] X-Powered-By: Not disclosed
+[+] Content-Type: text/html; charset=UTF-8
+[+] Technologies: None detected
+
+==================================================
+[PHASE 3] DIRECTORY DISCOVERY (ACTIVE RECON)
+==================================================
+[+] FOUND: http://localhost:3000/admin/ (200 OK)
+[+] FOUND: http://localhost:3000/login (200 OK)
+[+] FOUND: http://localhost:3000/signup (200 OK)
+[+] FOUND: http://localhost:3000/robots.txt (200 OK)
+[+] FOUND: http://localhost:3000/sitemap.xml (200 OK)
+[-] Error on http://localhost:3000/api/: RetryError
+[-] Error on http://localhost:3000/rest/: RetryError
+[+] FOUND: http://localhost:3000/assets/ (200 OK)
+[+] FOUND: http://localhost:3000/search (200 OK)
+[+] FOUND: http://localhost:3000/vulnerabilities/ (200 OK)
+[+] Directory scan complete. Found: 8, Failed: 2
+
+==================================================
+[PHASE 4] GOOGLE DORKING (OSINT)
+==================================================
+[*] Google Dorks to run manually:
+    1. site:localhost filetype:php
+    2. site:localhost inurl:admin
+    3. site:localhost intext:password
+    4. site:localhost ext:sql
+    5. site:localhost intitle:index.of
+[*] Note: localhost cannot be indexed by Google.
+
+==================================================
+[PHASE 5] LINK EXTRACTION
+==================================================
+[+] Found 0 unique internal links:
+
+==================================================
+[PENTEST] JUICE SHOP LOGIN BYPASS SQLI (JSON API)
+==================================================
+[+] SQL Injection CONFIRMED: login bypassed, auth token received
+    Response: {"authentication":{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTA
+
+############################################################
+# TARGET: DVWA  (http://localhost:4280)
+############################################################
+
+==================================================
+[PHASE 1] DOMAIN RESOLUTION
+==================================================
+[+] Domain: localhost
+[+] Resolved IP: 127.0.0.1
+
+==================================================
+[PHASE 1b] SHODAN / INTERNETDB PASSIVE RECON
+==================================================
+[*] localhost resolves to a private/loopback address (127.0.0.1).
+[*] Shodan/InternetDB only indexes public internet-facing hosts.
+[+] Reachable: http://localhost:4280 (Status: 200, landed on http://localhost:4280/login.php)
+
+==================================================
+[PHASE 2] TECHNOLOGY FINGERPRINTING
+==================================================
+[+] HTTP Status: 200
+[+] Final URL: http://localhost:4280/login.php
+[+] Server: Apache/2.4.25 (Debian)
+[+] X-Powered-By: Not disclosed
+[+] Content-Type: text/html;charset=utf-8
+[+] Technologies: PHP
+
+==================================================
+[PHASE 3] DIRECTORY DISCOVERY (ACTIVE RECON)
+==================================================
+[+] FOUND: http://localhost:4280/robots.txt (200 OK)
+[+] FOUND: http://localhost:4280/vulnerabilities/ (200 OK)
+[+] Directory scan complete. Found: 2, Failed: 0
+
+==================================================
+[PHASE 4] GOOGLE DORKING (OSINT)
+==================================================
+[*] Google Dorks to run manually:
+    1. site:localhost filetype:php
+    2. site:localhost inurl:admin
+    3. site:localhost intext:password
+    4. site:localhost ext:sql
+    5. site:localhost intitle:index.of
+[*] Note: localhost cannot be indexed by Google.
+
+==================================================
+[PHASE 5] LINK EXTRACTION
+==================================================
+[+] Found 0 unique internal links:
+
+==================================================
+[PENTEST] DVWA LOGIN + SQL INJECTION
+==================================================
+[+] Logged into DVWA as admin (landed on http://localhost:4280/index.php)
+[+] SQL Injection CONFIRMED: response differs from normal request
+    Normal response length: 4538
+    Payload response length: 4826
+
+############################################################
+# TARGET: Altoro Mutual  (http://demo.testfire.net)
+############################################################
+
+==================================================
+[PHASE 1] DOMAIN RESOLUTION
+==================================================
+[+] Domain: demo.testfire.net
+[+] Resolved IP: 65.61.137.117
+
+==================================================
+[PHASE 1b] SHODAN / INTERNETDB PASSIVE RECON
+==================================================
+[+] IP: 65.61.137.117
+[+] Open Ports: [80, 443, 8080]
+[+] Hostnames: ['demo.testfire.net']
+[+] CPEs (software detected): ['cpe:/a:oracle:jre', 'cpe:/a:apache:tomcat']
+[+] Known Vulnerabilities (CVEs): []
+[+] Reachable: http://demo.testfire.net (Status: 200, landed on http://demo.testfire.net/)
+
+==================================================
+[PHASE 2] TECHNOLOGY FINGERPRINTING
+==================================================
+[+] HTTP Status: 200
+[+] Final URL: http://demo.testfire.net/
+[+] Server: Apache-Coyote/1.1
+[+] X-Powered-By: Not disclosed
+[+] Content-Type: text/html;charset=ISO-8859-1
+[+] Technologies: JSP/Java
+
+==================================================
+[PHASE 3] DIRECTORY DISCOVERY (ACTIVE RECON)
+==================================================
+[->] REDIRECT: http://demo.testfire.net/admin/ (302)
+[+] Directory scan complete. Found: 1, Failed: 0
+
+==================================================
+[PHASE 4] GOOGLE DORKING (OSINT)
+==================================================
+[*] Google Dorks to run manually:
+    1. site:demo.testfire.net filetype:php
+    2. site:demo.testfire.net inurl:admin
+    3. site:demo.testfire.net intext:password
+    4. site:demo.testfire.net ext:sql
+    5. site:demo.testfire.net intitle:index.of
+[*] demo.testfire.net is public, so these dorks can return real indexed results.
+
+==================================================
+[PHASE 5] LINK EXTRACTION
+==================================================
+[+] Found 11 unique internal links:
+    -> /feedback.jsp
+    -> /index.jsp
+    -> /index.jsp?content=business.htm
+    -> /index.jsp?content=inside.htm
+    -> /index.jsp?content=inside_contact.htm
+    -> /index.jsp?content=personal.htm
+    -> /index.jsp?content=privacy.htm
+    -> /index.jsp?content=security.htm
+    -> /login.jsp
+    -> /status_check.jsp
+    -> /swagger/index.html
+
+==================================================
+[PENTEST] ALTORO MUTUAL - SQL INJECTION (LOGIN BYPASS)
+==================================================
+[+] SQL Injection CONFIRMED: login bypassed with admin' -- payload
+
+==================================================
+[PENTEST] ALTORO MUTUAL - SESSION COOKIE SECURITY (post-login)
+==================================================
+[*] Cookie: JSESSIONID
+    Secure flag: False
+    HttpOnly flag: True
+[+] FINDING: 'JSESSIONID' is missing a security flag — session hijacking risk if traffic is intercepted
+[*] Cookie: AltoroAccounts
+    Secure flag: False
+    HttpOnly flag: False
+[+] FINDING: 'AltoroAccounts' is missing a security flag — session hijacking risk if traffic is intercepted
+
+==================================================
+[PENTEST] ALTORO MUTUAL - REFLECTED XSS (/search.jsp)
+==================================================
+[+] XSS CONFIRMED: payload reflected unescaped in response
+    Tested URL: http://demo.testfire.net/search.jsp?query=%3Cscript%3Ealert%28%27XSS%27%29%3C%2Fscript%3E
+
+==================================================
+[PENTEST] ALTORO MUTUAL - EXPOSED API DOCUMENTATION (/swagger/)
+==================================================
+[+] FINDING CONFIRMED: Swagger API documentation is publicly exposed
+    URL: http://demo.testfire.net/swagger/index.html
+    Risk: publicly viewable API docs can reveal internal endpoints,
+    parameter names, and data structures to any visitor, aiding attackers
+    in mapping the application's full attack surface without authorization.
+
+==================================================
+[PENTEST] ALTORO MUTUAL - INFORMATION DISCLOSURE (/status_check.jsp)
+==================================================
+[+] FINDING: status_check.jsp is publicly accessible
+    Response snippet: <!-- BEGIN HEADER -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" >
+
+
+
+<head>
+	<title>Altoro Mutual</title>
+  <meta http-equiv="Content-Type" content="text/html; ch
+
+==================================================
+[PENTEST] ALTORO MUTUAL - HTTP SECURITY HEADERS
+==================================================
+[-] X-Frame-Options: MISSING
+[-] Content-Security-Policy: MISSING
+[-] X-Content-Type-Options: MISSING
+[-] Strict-Transport-Security: MISSING
+
+============================================================
+[*] RECONNAISSANCE + PENTEST COMPLETE — ALL TARGETS PROCESSED
+[*] Results saved to: recon_results.txt
+============================================================
